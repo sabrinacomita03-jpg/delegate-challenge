@@ -35,6 +35,13 @@
     return document.getElementById(id);
   }
 
+  function getShareUrl() {
+    if (window.location && window.location.protocol === "https:") {
+      return window.location.origin + window.location.pathname;
+    }
+    return cfg.brand.publicUrl;
+  }
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -265,7 +272,7 @@
   function renderResult() {
     const res = state.result;
     const p = res.profile;
-    const shareUrl = cfg.brand.publicUrl;
+    const shareUrl = getShareUrl();
     const waText = `${cfg.share.suggestedText}\nIl mio profilo è: ${p.name}!\n${shareUrl}`;
     const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
@@ -385,7 +392,7 @@
       `;
     }).join("");
 
-    const inviteWa = `https://wa.me/?text=${encodeURIComponent(`${cfg.share.inviteText}\n${cfg.brand.publicUrl}`)}`;
+    const inviteWa = `https://wa.me/?text=${encodeURIComponent(`${cfg.share.inviteText}\n${getShareUrl()}`)}`;
 
     return `
       <section class="final-screen">
@@ -433,7 +440,7 @@
     const s = analytics.getStats();
     const totalProfiles = Object.values(s.profiles).reduce((a, b) => a + b, 0) || 1;
     const html = `
-      <div class="modal-backdrop" id="statsModal">
+      <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-label="Statistiche Anonime Locali">
         <div class="modal-card">
           <div class="modal-header">
             <div>
@@ -545,7 +552,7 @@
 
       $("downloadCardBtn")?.addEventListener("click", async () => {
         if (!canvas) return;
-        const shared = await cardGen.shareCardIfSupported(canvas, cfg.share.suggestedText, cfg.brand.publicUrl);
+        const shared = await cardGen.shareCardIfSupported(canvas, cfg.share.suggestedText, getShareUrl());
         if (!shared) {
           await cardGen.downloadCard(canvas, `delegate-challenge-${state.result.profileId}.png`);
           showToast("Card grafica salvata in PNG!");
@@ -560,21 +567,21 @@
           await navigator.clipboard.writeText(msg);
           showToast("Link copiato negli appunti!");
         } catch (_e) {
-          prompt("Copia questo link:", cfg.brand.publicUrl);
+          prompt("Copia questo link:", getShareUrl());
         }
         analytics.track("link_copies");
       };
 
-      $("copyLinkBtn")?.addEventListener("click", () => copyUrl(cfg.brand.publicUrl));
+      $("copyLinkBtn")?.addEventListener("click", () => copyUrl(getShareUrl()));
 
       $("inviteFriendsBtn")?.addEventListener("click", async () => {
-        const inviteTxt = `${cfg.share.inviteText} ${cfg.brand.publicUrl}`;
+        const inviteTxt = `${cfg.share.inviteText} ${getShareUrl()}`;
         if (navigator.share) {
           try {
             await navigator.share({
               title: cfg.brand.fullTitle,
               text: cfg.share.inviteText,
-              url: cfg.brand.publicUrl
+              url: getShareUrl()
             });
             analytics.track("whatsapp_shares");
             return;

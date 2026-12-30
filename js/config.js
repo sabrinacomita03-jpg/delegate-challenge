@@ -13,13 +13,13 @@ window.DC_CONFIG = {
     fullTitle: "DELEGATE CHALLENGE – Ambasciatori Next Generation Italia",
     payoff: "Scopri il delegato che c’è in te.",
     programName: "NMUN New York 2027",
-    publicUrl: "https://sabrinacomita03-jpg.github.io/delegate-challenge/",
+    publicUrl: "https://delegate-challenge.onrender.com/",
     officialSiteUrl: "https://www.ambasciatorinextgen.it",
     logoTransparent: "assets/logo-ambasciatori-transparent.png",
     logoSolid: "assets/logo-ambasciatori.png",
     heroImage: "assets/images/hero-un-hq.jpg",
     finalImage: "assets/images/final-nyc.jpg",
-    ogImage: "https://sabrinacomita03-jpg.github.io/delegate-challenge/assets/og-preview.jpg",
+    ogImage: "https://delegate-challenge.onrender.com/assets/og-preview.jpg",
     brandBlueHex: "#1F4979"
   },
 

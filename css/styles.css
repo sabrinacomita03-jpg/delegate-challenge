@@ -1016,7 +1016,7 @@ html, body {
   color: var(--navy);
 }
 
-.contact-head span {
+.contact-head > div span {
   display: block;
   font-size: 0.76rem;
   color: var(--text-muted);

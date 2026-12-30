@@ -4,8 +4,9 @@
 
 Web app interattiva in **lingua italiana** progettata per **Ambasciatori Next Generation Italia** a supporto della promozione di **NMUN New York 2027**.
 
-- **Link pubblico HTTPS:** https://sabrinacomita03-jpg.github.io/delegate-challenge/
-- **Hosting:** GitHub Pages (gratuito **€0**, sempre online, zero standby, accesso contemporaneo illimitato).
+- **Link pubblico HTTPS (Render Static Site):** https://delegate-challenge.onrender.com/
+- **Repository GitHub:** https://github.com/sabrinacomita03-jpg/delegate-challenge
+- **Hosting:** Render Static Site (gratuito **€0**, CDN globale, **nessuno standby**, HTTPS permanente, auto-deploy da GitHub ad ogni aggiornamento). *(In alternativa predisposto anche per GitHub Pages tramite `.nojekyll`.)*
 - **Privacy:** nessun dato personale richiesto, zero login, zero cookie di terze parti.
 
 ---
@@ -44,7 +45,7 @@ Sostituisci i file nella cartella `assets/` mantenendo lo stesso nome:
 ## 3. Statistiche anonime per gli organizzatori
 
 Aggiungi **`?stats=1`** alla fine dell’URL:
-`https://sabrinacomita03-jpg.github.io/delegate-challenge/?stats=1`
+`https://delegate-challenge.onrender.com/?stats=1`
 
 Si apre un pannello riepilogativo con:
 - visite, sfide iniziate, sfide completate,
@@ -56,9 +57,16 @@ Si apre un pannello riepilogativo con:
 
 ---
 
-## 4. Come aggiornare il sito pubblicato (GitHub Pages)
+## 4. Come pubblicare e aggiornare il sito (Render Static Site)
 
-Ogni modifica caricata sul ramo `main` del repository viene pubblicata automaticamente in circa 30–60 secondi su **https://sabrinacomita03-jpg.github.io/delegate-challenge/**:
+### Prima pubblicazione (1 clic, gratuita €0, zero standby)
+1. Apri il link di deploy diretto:
+   `https://render.com/deploy?repo=https://github.com/sabrinacomita03-jpg/delegate-challenge`
+2. Accedi con l’account Render collegato a GitHub (la configurazione è già pronta in `render.yaml` con `runtime: static`, quindi nessun server in standby e nessun costo).
+3. Clicca **Apply**: in circa 15–30 secondi la web app sarà attiva su HTTPS permanente.
+
+### Aggiornamenti successivi
+Ogni modifica caricata sul ramo `main` del repository GitHub viene pubblicata automaticamente da Render in pochi secondi:
 
 1. Da **GitHub.com**: apri il file (es. `js/config.js`), clicca l’icona matita (*Edit*), salva e fai **Commit changes**.
 2. Oppure da Terminale:
@@ -67,5 +75,7 @@ Ogni modifica caricata sul ramo `main` del repository viene pubblicata automatic
    git commit -m "Aggiornamento contenuti DELEGATE CHALLENGE"
    git push origin main
    ```
+
+*(Nota: nella root è presente anche `.nojekyll` per eventuale uso su GitHub Pages, qualora attivo sull’account.)*
 
 Non sono necessari server a pagamento, riavvii o manutenzioni tecniche.
