@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DELEGATE CHALLENGE – Ambasciatori Next Generation Italia</title>
+  <meta name="description" content="Scopri che tipo di delegato ONU potresti essere! Affronta 5 missioni, scopri il tuo profilo e preparati a NMUN New York 2027. Un progetto di Ambasciatori Next Generation Italia.">
+  <meta name="theme-color" content="#0A192F">
+
+  <!-- Anteprima WhatsApp, Instagram, Telegram, LinkedIn e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Ambasciatori Next Generation Italia">
+  <meta property="og:title" content="DELEGATE CHALLENGE – Ambasciatori Next Generation Italia">
+  <meta property="og:description" content="Scopri il delegato che c’è in te. 5 missioni · 3 minuti · Il tuo profilo da delegato ONU verso NMUN New York 2027.">
+  <meta property="og:url" content="https://sabrinacomita03-jpg.github.io/delegate-challenge/">
+  <meta property="og:image" content="https://sabrinacomita03-jpg.github.io/delegate-challenge/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DELEGATE CHALLENGE – Ambasciatori Next Generation Italia · NMUN New York 2027">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DELEGATE CHALLENGE – Ambasciatori Next Generation Italia">
+  <meta name="twitter:description" content="Scopri il delegato che c’è in te. Affronta 5 missioni e scopri che tipo di delegato ONU potresti essere!">
+  <meta name="twitter:image" content="https://sabrinacomita03-jpg.github.io/delegate-challenge/assets/og-preview.jpg">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header-inner" id="siteHeaderInner"></div>
+  </header>
+
+  <main id="app" role="main">
+    <noscript>
+      <div class="container" style="padding:40px 20px;text-align:center">
+        <h1>DELEGATE CHALLENGE – Ambasciatori Next Generation Italia</h1>
+        <p>Per partecipare alla sfida interattiva è necessario abilitare JavaScript nel browser.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DELEGATE CHALLENGE</strong> – Ambasciatori Next Generation Italia · <em>Scopri il delegato che c’è in te.</em>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.ambasciatorinextgen.it" target="_blank" rel="noopener">ambasciatorinextgen.it</a>
+        <button type="button" class="footer-link-btn" id="openPrivacyBtn">Informativa Privacy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Informativa Privacy -->
+  <div class="modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="privacyTitle">Informativa Privacy</h3>
+          <p>DELEGATE CHALLENGE – Ambasciatori Next Generation Italia</p>
+        </div>
+        <button type="button" class="icon-close" id="closePrivacyBtn" aria-label="Chiudi">✕</button>
+      </div>
+      <p style="font-size:0.9rem;color:#334155">
+        Questa web app è progettata per essere utilizzata <strong>in totale anonimato</strong>:
+        per affrontare le 5 missioni e scoprire il proprio profilo <strong>non viene richiesto alcun dato personale</strong>
+        (né nome, né cognome, né email, né numero di telefono).
+      </p>
+      <p style="font-size:0.9rem;color:#334155">
+        Non sono attivi cookie pubblicitari né strumenti di tracciamento di terze parti.
+        I contatori statistici (visite, sfide iniziate, sfide completate, profili ottenuti e clic sui contatti)
+        sono salvati in forma aggregata e anonima esclusivamente nella memoria locale del browser (<code>localStorage</code>)
+        e non permettono in alcun modo di identificare il singolo utente.
+      </p>
+      <p style="font-size:0.9rem;color:#334155">
+        Solo scegliendo volontariamente di cliccare sui pulsanti di contatto verso
+        <strong>www.ambasciatorinextgen.it</strong>, WhatsApp o telefono si apriranno i rispettivi servizi esterni
+        soggetti alle relative informative.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/card-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
